@@ -2,97 +2,49 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 16px;
-    padding: 24px;
+    gap: 24px;
+    padding: 32px;
 }
 
 .pokemon_card {
-    width: 200px;
-    background-color: white;
-    border-radius: 12px;
-    padding: 12px;
-    text-align: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --type: #6b707c;
+    width: 260px;
+    border: 1px solid #1f2229;
+    border-radius: 24px;
+    padding: 20px;
+    background:
+        radial-gradient(110% 85% at 50% 15%,
+            color-mix(in oklch, var(--type) 45%, transparent),
+            transparent 72%),
+        #16181d;
+}
+
+.pokemon_card:hover {
+    border-color: #2e323c;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+
+}
+
+.pokemon_number {
+    font-family: monospace;
+    font-size: 14px;
+    color: #8a8f9a;
 }
 
 .pokemon_card h2 {
     text-transform: capitalize;
-    font-size: 18px;
-    margin: 8px 0;
+    font-size: 22px;
+    margin: 0 0 12px 0;
 }
 
 .pokemon_card img {
     width: 100%;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
 }
 
-.normal {
-    background: linear-gradient(135deg, #6d6d4e, #c6c6a7);
-}
-
-.fire {
-    background: linear-gradient(135deg, #8b0000, #ff6b6b);
-}
-
-.water {
-    background: linear-gradient(135deg, #1e3a8a, #6fa8ff);
-}
-
-.grass {
-    background: linear-gradient(135deg, #2e6b1f, #8ee26b);
-}
-
-.electric {
-    background: linear-gradient(135deg, #b8860b, #ffe066);
-}
-
-.ice {
-    background: linear-gradient(135deg, #3b8b8b, #bdf0f0);
-}
-
-.fighting {
-    background: linear-gradient(135deg, #7a1a14, #d6574f);
-}
-
-.poison {
-    background: linear-gradient(135deg, #5b1f6b, #c77ddb);
-}
-
-.ground {
-    background: linear-gradient(135deg, #8a6d2f, #e8cf8a);
-}
-
-.flying {
-    background: linear-gradient(135deg, #4b3f9e, #c3b6ff);
-}
-
-.psychic {
-    background: linear-gradient(135deg, #a3184e, #ff8fb8);
-}
-
-.bug {
-    background: linear-gradient(135deg, #5c6b0f, #c4d64a);
-}
-
-.rock {
-    background: linear-gradient(135deg, #6b5a1e, #d4c278);
-}
-
-.ghost {
-    background: linear-gradient(135deg, #2f2447, #8e7bbd);
-}
-
-.dragon {
-    background: linear-gradient(135deg, #3b1a9e, #9b7bff);
-}
-
-.dark {
-    background: linear-gradient(135deg, #2b211b, #8a7566);
-}
-
-.steel {
-    background: linear-gradient(135deg, #5f5f7a, #d1d1e0);
-}
-
-.fairy {
-    background: linear-gradient(135deg, #a3456b, #ffc2d9);
-}
+.grass  { --type: oklch(0.72 0.15 145); }
+.poison { --type: oklch(0.72 0.15 310); }
+.fire   { --type: oklch(0.72 0.15 40); }
+.flying { --type: oklch(0.72 0.15 260); }
+.water  { --type: oklch(0.72 0.15 235); }
+.bug    { --type: oklch(0.72 0.15 115); }
