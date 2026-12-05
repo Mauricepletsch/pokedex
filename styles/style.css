@@ -42,9 +42,46 @@
     filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
 }
 
-.grass  { --type: oklch(0.72 0.15 145); }
-.poison { --type: oklch(0.72 0.15 310); }
-.fire   { --type: oklch(0.72 0.15 40); }
-.flying { --type: oklch(0.72 0.15 260); }
-.water  { --type: oklch(0.72 0.15 235); }
-.bug    { --type: oklch(0.72 0.15 115); }
+.type_list {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.type_chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #1e2128;
+    color: #c9ccd4;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+
+.type_dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--type);
+}
+
+.grass    { --type: oklch(0.72 0.15 145); }
+.poison   { --type: oklch(0.72 0.15 310); }
+.fire     { --type: oklch(0.72 0.15 40); }
+.flying   { --type: oklch(0.72 0.15 260); }
+.water    { --type: oklch(0.72 0.15 235); }
+.bug      { --type: oklch(0.72 0.15 115); }
+.electric { --type: oklch(0.72 0.15 95); }
+.ice      { --type: oklch(0.72 0.15 205); }
+.fighting { --type: oklch(0.72 0.15 20); }
+.psychic  { --type: oklch(0.72 0.15 330); }
+.dragon   { --type: oklch(0.72 0.15 170); }
+.fairy    { --type: oklch(0.72 0.15 355); }
+.ground   { --type: oklch(0.72 0.12 70); }
+.rock     { --type: oklch(0.72 0.08 80); }
+.ghost    { --type: oklch(0.72 0.10 290); }
+.normal   { --type: oklch(0.72 0.03 90); }
+.steel    { --type: oklch(0.72 0.04 230); }
+.dark     { --type: oklch(0.72 0.02 280); }
