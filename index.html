@@ -21,7 +21,7 @@
         </div>
         <div class="search">
             <input type="text" id="searchInput" placeholder="Search Pokémon" data-id="search-input">
-            <button id="searchButton" data-id="search-button">Search</button>
+            <button id="searchButton" data-id="search-button" onclick="searchPokemon()">Search</button>
         </div>
     </header>
 
@@ -30,6 +30,9 @@
 
     <div id="loadingScreen" class="d_none">
         <img src="assets/img/pokeball.svg" alt="Loading">
+    </div>
+    <div id="overlay" class="d_none">
+        <div id="overlayCard"></div>
     </div>
 
 
