@@ -34,7 +34,7 @@ function getOverlayTemplate(pokemon) {
         typesHtml += getTypeTemplate(pokemon.types[i].type.name);
     }
     return `
-        <div class="overlay_content ${pokemon.types[0].type.name}">
+        <div class="overlay_content ${pokemon.types[0].type.name}">git
             <button onclick="closeOverlay()">X</button>
             <span class="pokemon_number">#${pokemon.id}</span>
             <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}">
@@ -46,8 +46,15 @@ function getOverlayTemplate(pokemon) {
     `;
 }
 
+// öffnet Overlay Card mit klick und schließt bei X
+// versteckt Overlay 
+
 function openOverlay(id) {
-    document.getElementById('overlayCard').innerHTML = getOverlayTemplate(allPokemons[id - 1]);
+    for (let i = 0; i < allPokemons.length; i++) {
+        if (allPokemons[i].id == id) {
+            document.getElementById('overlayCard').innerHTML = getOverlayTemplate(allPokemons[i]);
+        }
+    }
     document.getElementById('overlay').classList.remove('d_none');
 }
 

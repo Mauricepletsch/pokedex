@@ -83,7 +83,7 @@
 .rock     { --type: oklch(0.72 0.08 80); }
 .ghost    { --type: oklch(0.72 0.10 290); }
 .normal   { --type: oklch(0.72 0.03 90); }
-.steel    { --type: oklch(0.72 0.04 230); }
+.steel    { --type: oklch(87.172% 0.05527 226.368); }
 .dark     { --type: oklch(0.72 0.02 280); }
 
 #loadMoreButton {
