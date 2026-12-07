@@ -21,17 +21,20 @@
         </div>
         <div class="search">
             <input type="text" id="searchInput" placeholder="Search Pokémon" data-id="search-input">
-            <button id="searchButton" data-id="search-button" onclick="searchPokemon()">Search</button>
+            <button id="searchButton" data-id="search-button" aria-label="Search" onclick="searchPokemon()">Search</button>
         </div>
     </header>
 
-    <div id="pokemonContainer"></div>
-    <button id="loadMoreButton" onclick="loadMore()">Load more</button>
+    <main data-id="content">
+        <div id="pokemonContainer"></div>
+        <button id="loadMoreButton" data-id="load-more-button" onclick="loadMore()">Load more</button>
+    </main>
 
     <div id="loadingScreen" class="d_none">
         <img src="assets/img/pokeball.svg" alt="Loading">
     </div>
-        <div id="overlay" class="d_none" onclick="closeOverlay()">
+    <div id="overlay" class="d_none" onclick="closeOverlay()" role="dialog" aria-modal="true"
+        aria-label="Pokémon details" data-id="dialog">
         <div id="overlayCard"></div>
     </div>
 

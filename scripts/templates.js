@@ -8,7 +8,7 @@ function getPokemonTemplate(pokemon) {
     return `
             <div class="pokemon_card ${pokemon.types[0].type.name}" onclick="openOverlay(${pokemon.id})">
             <span class="pokemon_number">#${pokemon.id}</span>
-            <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}">
+            <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}" data-id="card-image">
             <h2>${pokemon.name}</h2>
             <div class="type_list">${typesHtml}</div>
         </div>
@@ -38,17 +38,16 @@ function getOverlayTemplate(pokemon) {
     let nextId = pokemon.id + 1;
 
     return `
-            <div class="overlay_content ${pokemon.types[0].type.name}" onclick="event.stopPropagation()">
+        <div class="overlay_content ${pokemon.types[0].type.name}" onclick="event.stopPropagation()">
             <div class="overlay_top">
                 <span class="pokemon_number">#${pokemon.id}</span>
-                <button onclick="closeOverlay()">X</button>
+                <button onclick="closeOverlay()" aria-label="Close" data-id="close-dialog-button">X</button>
             </div>
-                     <h2>${pokemon.name}</h2>
-            <div class="type_list">${typesHtml}</div>
+            <h2 data-id="overlay-pokemon-name">${pokemon.name}</h2>
             <div class="overlay_arrows">
-                <button onclick="openOverlay(${previousId})">←</button>
-                <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}">
-                <button onclick="openOverlay(${nextId})">→</button>
+                <button onclick="openOverlay(${previousId})" aria-label="Previous Pokémon" data-id="prev-button">←</button>
+                <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}" data-id="dialog-image">
+                <button onclick="openOverlay(${nextId})" aria-label="Next Pokémon" data-id="next-button">→</button>
             </div>
             <p>Height: ${pokemon.height}</p>
             <p>Weight: ${pokemon.weight}</p>
