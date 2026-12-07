@@ -44,6 +44,7 @@ function getOverlayTemplate(pokemon) {
                 <button onclick="closeOverlay()" aria-label="Close" data-id="close-dialog-button">X</button>
             </div>
             <h2 data-id="overlay-pokemon-name">${pokemon.name}</h2>
+            <div class="type_list">${typesHtml}</div>
             <div class="overlay_arrows">
                 <button onclick="openOverlay(${previousId})" aria-label="Previous Pokémon" data-id="prev-button">←</button>
                 <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}" data-id="dialog-image">

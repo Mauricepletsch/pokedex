@@ -38,6 +38,18 @@ function searchPokemon() {
         showAllPokemons();
         return;
     }
+    showSearchResults(searchText);
+}
+
+function showAllPokemons() {
+    let container = document.getElementById('pokemonContainer');
+    container.innerHTML = '';
+    for (let i = 0; i < allPokemons.length; i++) {
+        container.innerHTML += getPokemonTemplate(allPokemons[i]);
+    }
+}
+
+function showSearchResults(searchText) {
     let container = document.getElementById('pokemonContainer');
     container.innerHTML = '';
     for (let i = 0; i < allPokemons.length; i++) {
@@ -47,13 +59,5 @@ function searchPokemon() {
     }
     if (container.innerHTML == '') {
         container.innerHTML = getNotFoundTemplate();
-    }
-}
-
-function showAllPokemons() {
-    let container = document.getElementById('pokemonContainer');
-    container.innerHTML = '';
-    for (let i = 0; i < allPokemons.length; i++) {
-        container.innerHTML += getPokemonTemplate(allPokemons[i]);
     }
 }

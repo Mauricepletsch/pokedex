@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -21,8 +21,10 @@
             <h1>Pokédex</h1>
         </div>
         <div class="search">
-            <input type="text" id="searchInput" placeholder="Search Pokémon" data-id="search-input">
-            <button id="searchButton" data-id="search-button" aria-label="Search" onclick="searchPokemon()">Search</button>
+            <input type="text" id="searchInput" placeholder="Search Pokémon" data-id="search-input"
+                onkeyup="searchPokemon()">
+            <button id="searchButton" data-id="search-button" aria-label="Search"
+                onclick="searchPokemon()">Search</button>
         </div>
     </header>
 
