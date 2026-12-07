@@ -1,7 +1,7 @@
 // Gibt das HTML für eine Pokémon-Karte zurück
 
 function getPokemonTemplate(pokemon) {
-            let typesHtml = '';
+    let typesHtml = '';
     for (let i = 0; i < pokemon.types.length; i++) {
         typesHtml += getTypeTemplate(pokemon.types[i].type.name);
     }
@@ -33,15 +33,26 @@ function getOverlayTemplate(pokemon) {
     for (let i = 0; i < pokemon.types.length; i++) {
         typesHtml += getTypeTemplate(pokemon.types[i].type.name);
     }
+
+    let previousId = pokemon.id - 1;
+    let nextId = pokemon.id + 1;
+
     return `
-        <div class="overlay_content ${pokemon.types[0].type.name}">git
-            <button onclick="closeOverlay()">X</button>
-            <span class="pokemon_number">#${pokemon.id}</span>
-            <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}">
-            <h2>${pokemon.name}</h2>
+            <div class="overlay_content ${pokemon.types[0].type.name}" onclick="event.stopPropagation()">
+            <div class="overlay_top">
+                <span class="pokemon_number">#${pokemon.id}</span>
+                <button onclick="closeOverlay()">X</button>
+            </div>
+                     <h2>${pokemon.name}</h2>
             <div class="type_list">${typesHtml}</div>
+            <div class="overlay_arrows">
+                <button onclick="openOverlay(${previousId})">←</button>
+                <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}">
+                <button onclick="openOverlay(${nextId})">→</button>
+            </div>
             <p>Height: ${pokemon.height}</p>
             <p>Weight: ${pokemon.weight}</p>
+            ${getStatsHtml(pokemon)}
         </div>
     `;
 }
@@ -56,8 +67,24 @@ function openOverlay(id) {
         }
     }
     document.getElementById('overlay').classList.remove('d_none');
+    document.getElementById('pageBody').classList.add('no_scroll');
 }
 
 function closeOverlay() {
     document.getElementById('overlay').classList.add('d_none');
+    document.getElementById('pageBody').classList.remove('no_scroll');
+}
+
+
+
+function getStatsHtml(pokemon) {
+    let statsHtml = '';
+    for (let i = 0; i < pokemon.stats.length; i++) {
+        statsHtml += `<p>${pokemon.stats[i].stat.name}: ${pokemon.stats[i].base_stat}</p>`;
+    }
+    return statsHtml;
+}
+
+function getNotFoundTemplate() {
+    return `<p data-id="not-found">No Pokémon found.</p>`;
 }

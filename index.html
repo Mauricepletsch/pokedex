@@ -12,7 +12,7 @@
 
 </head>
 
-<body onload="getPokemons()">
+<body id="pageBody" onload="getPokemons()">
 
     <header>
         <div class="logo">
@@ -31,7 +31,7 @@
     <div id="loadingScreen" class="d_none">
         <img src="assets/img/pokeball.svg" alt="Loading">
     </div>
-    <div id="overlay" class="d_none">
+        <div id="overlay" class="d_none" onclick="closeOverlay()">
         <div id="overlayCard"></div>
     </div>
 

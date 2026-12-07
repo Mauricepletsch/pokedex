@@ -33,8 +33,9 @@ function loadMore() {
 // Sucht in allen Pokémon die geladen sind
 
 function searchPokemon() {
-    let searchText = document.getElementById('searchInput').value.toLowerCase();
+    let searchText = document.getElementById('searchInput').value;
     if (searchText.length < 3) {
+        showAllPokemons();
         return;
     }
     let container = document.getElementById('pokemonContainer');
@@ -44,5 +45,15 @@ function searchPokemon() {
             container.innerHTML += getPokemonTemplate(allPokemons[i]);
         }
     }
+    if (container.innerHTML == '') {
+        container.innerHTML = getNotFoundTemplate();
+    }
 }
 
+function showAllPokemons() {
+    let container = document.getElementById('pokemonContainer');
+    container.innerHTML = '';
+    for (let i = 0; i < allPokemons.length; i++) {
+        container.innerHTML += getPokemonTemplate(allPokemons[i]);
+    }
+}

@@ -198,5 +198,47 @@ header {
 }
 
 .overlay_content img {
-    width: 100%;
+    width: 200px;
+}
+
+.overlay_top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.overlay_top button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: #1e2128;
+    color: white;
+    cursor: pointer;
+}
+
+.overlay_content h2 {
+    text-transform: capitalize;
+    font-size: 32px;
+    margin: 12px 0 0 0;
+}
+
+.overlay_arrows {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.overlay_arrows button {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background-color: #1e2128;
+    color: white;
+    cursor: pointer;
+}
+
+.no_scroll {
+    overflow: hidden;
 }
