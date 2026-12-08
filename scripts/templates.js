@@ -6,13 +6,15 @@ function getPokemonTemplate(pokemon) {
         typesHtml += getTypeTemplate(pokemon.types[i].type.name);
     }
     return `
-            <div class="pokemon_card ${pokemon.types[0].type.name}" onclick="openOverlay(${pokemon.id})">
-            <span class="pokemon_number">#${pokemon.id}</span>
-            <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}" data-id="card-image">
-            <h2>${pokemon.name}</h2>
-            <div class="type_list">${typesHtml}</div>
-        </div>
-    `;
+        <li>
+            <div class="pokemon_card ${pokemon.types[0].type.name}" onclick="openOverlay(${pokemon.id})" role="button" aria-label="Open ${pokemon.name}" data-id="card">
+                <span class="pokemon_number">#${pokemon.id}</span>
+                <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}" data-id="card-image">
+                <h2>${pokemon.name}</h2>
+                <div class="type_list">${typesHtml}</div>
+            </div>
+        </li>
+    `; Í
 }
 
 // HTML für´n Typ-Schild 
@@ -38,21 +40,26 @@ function getOverlayTemplate(pokemon) {
     let nextId = pokemon.id + 1;
 
     return `
-        <div class="overlay_content ${pokemon.types[0].type.name}" onclick="event.stopPropagation()">
+            <div class="overlay_content ${pokemon.types[0].type.name}" onclick="event.stopPropagation()" data-id="overlay-pokemon-name">
             <div class="overlay_top">
                 <span class="pokemon_number">#${pokemon.id}</span>
                 <button onclick="closeOverlay()" aria-label="Close" data-id="close-dialog-button">X</button>
             </div>
-            <h2 data-id="overlay-pokemon-name">${pokemon.name}</h2>
+            <h2>${pokemon.name}</h2>
             <div class="type_list">${typesHtml}</div>
             <div class="overlay_arrows">
                 <button onclick="openOverlay(${previousId})" aria-label="Previous Pokémon" data-id="prev-button">←</button>
                 <img src="${pokemon.sprites.other['official-artwork'].front_default}" alt="${pokemon.name}" data-id="dialog-image">
                 <button onclick="openOverlay(${nextId})" aria-label="Next Pokémon" data-id="next-button">→</button>
             </div>
-            <p>Height: ${pokemon.height}</p>
-            <p>Weight: ${pokemon.weight}</p>
-            ${getStatsHtml(pokemon)}
+            <div class="tab_buttons">
+                <button onclick="showTab('aboutTab')" aria-label="Show about">About</button>
+                <button onclick="showTab('statsTab')" aria-label="Show stats">Stats</button>
+                <button onclick="showTab('evolutionTab')" aria-label="Show evolution">Evolution</button>
+            </div>
+            <div id="aboutTab">${getAboutHtml(pokemon)}</div>
+            <div id="statsTab" class="d_none">${getStatsHtml(pokemon)}</div>
+            <div id="evolutionTab" class="d_none"></div>
         </div>
     `;
 }
@@ -80,11 +87,50 @@ function closeOverlay() {
 function getStatsHtml(pokemon) {
     let statsHtml = '';
     for (let i = 0; i < pokemon.stats.length; i++) {
-        statsHtml += `<p>${pokemon.stats[i].stat.name}: ${pokemon.stats[i].base_stat}</p>`;
+        statsHtml += getStatTemplate(pokemon.stats[i].stat.name, pokemon.stats[i].base_stat);
     }
     return statsHtml;
 }
 
 function getNotFoundTemplate() {
     return `<p data-id="not-found">No Pokémon found.</p>`;
+}
+
+function getStatTemplate(statName, statValue) {
+    return `
+        <div class="stat_row">
+            <span class="stat_name">${statName}</span>
+            <span class="stat_value">${statValue}</span>
+            <div class="stat_track">
+                <div class="stat_fill" style="width: ${statValue}px"></div>
+            </div>
+        </div>
+    `;
+}
+
+function showTab(tabId) {
+    document.getElementById('aboutTab').classList.add('d_none');
+    document.getElementById('statsTab').classList.add('d_none');
+    document.getElementById('evolutionTab').classList.add('d_none');
+    document.getElementById(tabId).classList.remove('d_none');
+}
+
+function getAboutHtml(pokemon) {
+    return `
+        <div class="about_list">
+            <div class="about_box"><span>Height</span><p>${pokemon.height}</p></div>
+            <div class="about_box"><span>Weight</span><p>${pokemon.weight}</p></div>
+            <div class="about_box"><span>Base XP</span><p>${pokemon.base_experience}</p></div>
+        </div>
+        <h3>Abilities</h3>
+        <div class="type_list">${getAbilitiesHtml(pokemon)}</div>
+    `;
+}
+
+function getAbilitiesHtml(pokemon) {
+    let abilitiesHtml = '';
+    for (let i = 0; i < pokemon.abilities.length; i++) {
+        abilitiesHtml += `<span class="ability_chip">${pokemon.abilities[i].ability.name}</span>`;
+    }
+    return abilitiesHtml;
 }

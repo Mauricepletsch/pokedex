@@ -2,7 +2,7 @@ let offset = 0;
 let allPokemons = [];
 
 // Holt die Liste der ersten 40 Pokémon 
-// und ruft dann für jedes die Details ab<
+// und ruft dann für jedes die Details ab
 
 async function getPokemons() {
     document.getElementById('loadMoreButton').classList.add('d_none');
