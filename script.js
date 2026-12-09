@@ -1,14 +1,12 @@
 let offset = 0;
 let allPokemons = [];
 
-// Holt die Liste der ersten 40 Pokémon 
+// Holt die Liste der ersten 40 Pokémon
 // und ruft dann für jedes die Details ab
-
 async function getPokemons() {
     document.getElementById('loadMoreButton').classList.add('d_none');
     document.getElementById('loadingScreen').classList.remove('d_none');
     let container = document.getElementById('pokemonContainer');
-    container.innerHTML = '';
     let response = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=40&offset=${offset}`);
     let responseJson = await response.json();
     console.log(responseJson);
@@ -31,7 +29,6 @@ function loadMore() {
 }
 
 // Sucht in allen Pokémon die geladen sind
-
 function searchPokemon() {
     let searchText = document.getElementById('searchInput').value;
     if (searchText.length < 3) {

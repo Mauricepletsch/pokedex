@@ -1,5 +1,4 @@
 // Gibt das HTML für eine Pokémon-Karte zurück
-
 function getPokemonTemplate(pokemon) {
     let typesHtml = '';
     for (let i = 0; i < pokemon.types.length; i++) {
@@ -14,11 +13,10 @@ function getPokemonTemplate(pokemon) {
                 <div class="type_list">${typesHtml}</div>
             </div>
         </li>
-    `; Í
+    `;
 }
 
-// HTML für´n Typ-Schild 
-
+// HTML für´n Typ-Schild
 function getTypeTemplate(typeName) {
     return `
         <span class="type_chip ${typeName}">
@@ -29,7 +27,6 @@ function getTypeTemplate(typeName) {
 }
 
 // HTML für große Karte Overlay
-
 function getOverlayTemplate(pokemon) {
     let typesHtml = '';
     for (let i = 0; i < pokemon.types.length; i++) {
@@ -40,7 +37,7 @@ function getOverlayTemplate(pokemon) {
     let nextId = pokemon.id + 1;
 
     return `
-            <div class="overlay_content ${pokemon.types[0].type.name}" onclick="event.stopPropagation()" data-id="overlay-pokemon-name">
+        <div class="overlay_content ${pokemon.types[0].type.name}" onclick="event.stopPropagation()" data-id="overlay-pokemon-name">
             <div class="overlay_top">
                 <span class="pokemon_number">#${pokemon.id}</span>
                 <button onclick="closeOverlay()" aria-label="Close" data-id="close-dialog-button">X</button>
@@ -53,20 +50,17 @@ function getOverlayTemplate(pokemon) {
                 <button onclick="openOverlay(${nextId})" aria-label="Next Pokémon" data-id="next-button">→</button>
             </div>
             <div class="tab_buttons">
-                <button onclick="showTab('aboutTab')" aria-label="Show about">About</button>
-                <button onclick="showTab('statsTab')" aria-label="Show stats">Stats</button>
-                <button onclick="showTab('evolutionTab')" aria-label="Show evolution">Evolution</button>
+                <button id="aboutButton" class="tab_active" onclick="showTab('aboutTab', 'aboutButton')" aria-label="Show about">About</button>
+                <button id="statsButton" onclick="showTab('statsTab', 'statsButton')" aria-label="Show stats">Stats</button>
             </div>
             <div id="aboutTab">${getAboutHtml(pokemon)}</div>
             <div id="statsTab" class="d_none">${getStatsHtml(pokemon)}</div>
-            <div id="evolutionTab" class="d_none"></div>
         </div>
     `;
 }
 
 // öffnet Overlay Card mit klick und schließt bei X
-// versteckt Overlay 
-
+// versteckt Overlay
 function openOverlay(id) {
     for (let i = 0; i < allPokemons.length; i++) {
         if (allPokemons[i].id == id) {
@@ -81,8 +75,6 @@ function closeOverlay() {
     document.getElementById('overlay').classList.add('d_none');
     document.getElementById('pageBody').classList.remove('no_scroll');
 }
-
-
 
 function getStatsHtml(pokemon) {
     let statsHtml = '';
@@ -108,11 +100,13 @@ function getStatTemplate(statName, statValue) {
     `;
 }
 
-function showTab(tabId) {
+function showTab(tabId, buttonId) {
     document.getElementById('aboutTab').classList.add('d_none');
     document.getElementById('statsTab').classList.add('d_none');
-    document.getElementById('evolutionTab').classList.add('d_none');
+    document.getElementById('aboutButton').classList.remove('tab_active');
+    document.getElementById('statsButton').classList.remove('tab_active');
     document.getElementById(tabId).classList.remove('d_none');
+    document.getElementById(buttonId).classList.add('tab_active');
 }
 
 function getAboutHtml(pokemon) {
